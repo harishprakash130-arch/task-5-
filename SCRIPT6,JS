@@ -1,0 +1,130 @@
+// Employee Management System
+// Run this in Node.js (console-based)
+
+class Employee {
+    constructor(id, name, salary, bonus = 0) {
+        this.id = id;
+        this.name = name;
+        this.salary = salary;
+        this.bonus = bonus;
+    }
+
+    // Calculate total salary with bonus
+    totalSalary() {
+        return this.salary + this.bonus;
+    }
+}
+
+class EmployeeManagementSystem {
+    constructor() {
+        this.employees = [];
+    }
+
+    // 1. Add Employee
+    addEmployee(id, name, salary, bonus = 0) {
+        const emp = new Employee(id, name, salary, bonus);
+        this.employees.push(emp);
+        console.log(`Employee ${name} added successfully!`);
+    }
+
+    // 2. View Employees
+    viewEmployees() {
+        console.log("=== Employee List ===");
+        this.employees.forEach(emp => {
+            console.log(`ID: ${emp.id}, Name: ${emp.name}, Salary: ₹${emp.salary}, Bonus: ₹${emp.bonus}`);
+        });
+    }
+
+    // 3. Search Employee by ID
+    searchById(id) {
+        const emp = this.employees.find(e => e.id === id);
+        if (emp) {
+            console.log(`Found Employee: ID=${emp.id}, Name=${emp.name}, Salary=₹${emp.salary}`);
+        } else {
+            console.log("Employee not found!");
+        }
+    }
+
+    // 4. Calculate Salary + Bonus
+    calculateSalaryWithBonus(id) {
+        const emp = this.employees.find(e => e.id === id);
+        if (emp) {
+            console.log(`Total Salary of ${emp.name}: ₹${emp.totalSalary()}`);
+        } else {
+            console.log("Employee not found!");
+        }
+    }
+
+    // 5. Remove Employee
+    removeEmployee(id) {
+        const index = this.employees.findIndex(e => e.id === id);
+        if (index !== -1) {
+            console.log(`Employee ${this.employees[index].name} removed.`);
+            this.employees.splice(index, 1);
+        } else {
+            console.log("Employee not found!");
+        }
+    }
+
+    // 6. Sort Employees by Salary
+    sortBySalary() {
+        this.employees.sort((a, b) => a.salary - b.salary);
+        console.log("Employees sorted by salary.");
+        this.viewEmployees();
+    }
+
+    // 7. Find Employee by Name
+    findByName(name) {
+        const emp = this.employees.find(e => e.name.toLowerCase() === name.toLowerCase());
+        if (emp) {
+            console.log(`Found Employee: ID=${emp.id}, Name=${emp.name}, Salary=₹${emp.salary}`);
+        } else {
+            console.log("Employee not found!");
+        }
+    }
+
+    // 8. Display Employee Details using Destructuring
+    displayDetails(id) {
+        const emp = this.employees.find(e => e.id === id);
+        if (emp) {
+            const { id: empId, name, salary, bonus } = emp;
+            console.log("=== Employee Details ===");
+            console.log(`ID: ${empId}`);
+            console.log(`Name: ${name}`);
+            console.log(`Salary: ₹${salary}`);
+            console.log(`Bonus: ₹${bonus}`);
+        } else {
+            console.log("Employee not found!");
+        }
+    }
+}
+
+// ------------------- DEMO -------------------
+const system = new EmployeeManagementSystem();
+
+// Adding Employees
+system.addEmployee(101, "HARISH", 45000, 5000);
+system.addEmployee(102, "BALA", 30000);
+system.addEmployee(103, "SANJEEV", 55000, 7000);
+system.addEmployee(104, "AKDOM", 40000, 4000);
+
+// Viewing Employees
+system.viewEmployees();
+
+// Searching by ID
+system.searchById(102);
+
+// Calculate Salary + Bonus
+system.calculateSalaryWithBonus(101);
+
+// Remove Employee
+system.removeEmployee(102);
+
+// Sort Employees by Salary
+system.sortBySalary();
+
+// Find Employee by Name
+system.findByName("HARISH");
+
+// Display Employee Details using Destructuring
+system.displayDetails(103);
